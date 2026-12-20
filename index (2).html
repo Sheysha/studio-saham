@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Saham AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06122a;--panel:#0d2247;--panel2:#11295a;--line:#1f3c72;--ink:#eaf1ff;--mute:#8ea5cb;--acc:#f2b705;--ok:#2ee59d;--bad:#ff7a70;--warn:#ffb454;--blue:#6ea0ff;--c1:#6ea0ff;--c2:#2ee59d;--c3:#f2b705;--c4:#c58bff;--c5:#ff8fb1}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:radial-gradient(1200px 500px at 15% -10%,#123067 0%,transparent 60%),var(--bg);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 56px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(28px,6vw,44px);font-weight:800}
+h2{font-size:21px;font-weight:600;margin:34px 0 12px}
+h3{font-size:22px;font-weight:800}
+.sub{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end}
+.stamp{color:var(--mute);font-size:14px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile span{display:block;color:var(--mute);font-size:13px}
+.tile b{font:800 30px "Bricolage Grotesque",sans-serif}
+.tile small{display:block;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kosong{color:var(--mute)}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;border:1px solid;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.px{margin-left:auto;font:800 19px "Bricolage Grotesque",sans-serif;text-align:right}
+.px small{font:600 13px Figtree,sans-serif;display:block}
+.chart{width:100%;height:auto;margin:10px 0 4px;display:block}
+.chart .ln{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}
+.chart .band{fill:rgba(242,183,5,.16)}
+.chart .fl{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
+.chart .fl.on{stroke:var(--acc);stroke-dasharray:none;opacity:1}
+.chart .sl{stroke:var(--bad);stroke-width:1.2}
+.chart .tp{stroke:var(--ok);stroke-width:1.2}
+.chart text{fill:var(--mute);font-size:11.5px}
+.chart .dot{fill:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kv div{background:var(--bg);border-radius:10px;padding:7px 10px}
+.kv span{display:block;font-size:12px;color:var(--mute)}.kv b{font-size:14.5px}
+.why{margin:6px 0;color:var(--mute);font-size:14px}
+details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details p{margin:6px 0;font-size:14px}details p b{color:var(--ink)}
+.pipe{display:flex;margin-top:22px;overflow-x:auto;padding:4px 2px 10px}
+.st{flex:1 0 92px;text-align:center;position:relative;font-size:13px;color:var(--mute)}
+.st i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;margin:0 auto 6px;border:2px solid var(--line);background:var(--panel);position:relative;z-index:1;font-style:normal;font-weight:600;transition:.3s}
+.st:not(:last-child)::after{content:"";position:absolute;top:14px;left:50%;width:100%;height:2px;background:var(--line)}
+.st.on i{background:var(--ok);border-color:var(--ok);color:#04251a}
+.st.on{color:var(--ink)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:4px}
+.ag{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit;text-decoration:none;transition:border-color .2s}
+.ag:hover{border-color:var(--blue)}
+.ag:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ag .top{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 18px "Bricolage Grotesque",sans-serif;color:#06122a;flex:none}
+.ag b{display:block;font-size:16px}.ag small{color:var(--mute)}
+.tag{margin-left:auto;font-size:12px;font-weight:600;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:1px 9px;white-space:nowrap}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.say{background:var(--bg);border-radius:4px 14px 14px 14px;padding:9px 11px;font-size:14px;min-height:58px}
+.chips{display:flex;flex-wrap:wrap;gap:2px;min-height:26px}
+details.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:0}
+details.sec>summary{padding:14px 16px;font:600 18px "Bricolage Grotesque",sans-serif;color:var(--ink);cursor:pointer}
+details.sec .body{padding:0 16px 16px}
+.cap{color:var(--mute);font-size:14px;margin:0 0 6px}
+html{scroll-behavior:smooth}
+.wrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+td.wr{white-space:normal;min-width:220px}
+th{color:var(--mute);font-weight:600;font-size:12.5px}
+th button{all:unset;cursor:pointer;color:inherit;font:inherit}
+th button:hover,th button:focus-visible{color:var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick td{background:rgba(242,183,5,.07)}
+.bar{position:relative;display:flex;height:12px;width:220px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.8}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:8px 0 2px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ana{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.ana div{background:var(--bg);border-radius:12px;padding:12px}
+.ana h4{margin:0 0 6px;font:800 18px "Bricolage Grotesque",sans-serif}
+.ana p{margin:4px 0;font-size:14px}.ana p b{color:var(--mute);font-weight:600}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}
+.note{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:13px}
+@media (max-width:520px){.kv{grid-template-columns:repeat(2,1fr)}.stamp{text-align:left}}
+@media (prefers-reduced-motion:reduce){.ag,.st i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div>
+<h1>Studio Saham AI</h1>
+<p class="sub">Tim agen AI menyaring saham dengan Fibonacci. Data dari Yahoo Finance, diperbarui otomatis.</p>
+</div>
+<div class="stamp" id="stamp" aria-live="polite">Memuat data...</div>
+</header>
+<div class="pipe" id="pipe" aria-label="Tahap kerja tim"></div>
+<div class="team" id="team"></div>
+
+<h2>Pilihan tim</h2>
+<div id="rek"></div>
+
+<h2>Hasil kerja tiap agen</h2>
+<details class="sec" id="s-odin" open><summary>Odin: data yang terkumpul</summary><div class="body" id="b-odin"></div></details>
+<details class="sec" id="s-bela" open><summary>Bela: saringan dan peringkat</summary><div class="body" id="b-bela"></div></details>
+<details class="sec" id="s-dimu" open><summary>Dimu: analisis Fibonacci</summary><div class="body" id="b-dimu"></div></details>
+<details class="sec" id="s-kira" open><summary>Kira: pemeriksaan dan risiko</summary><div class="body" id="b-kira"></div></details>
+
+<h2>Riwayat pembaruan</h2>
+<div class="panel"><div class="wrap" id="riw"></div></div>
+
+<p class="note">Alat bantu analisis teknikal, bukan nasihat investasi atau jaminan hasil. Level Fibonacci bergantung pada cara menarik swing. Data Yahoo Finance dibaca lewat jalur tidak resmi dan bisa tertunda.</p>
+</main>
+<script>
+var AG=[
+{id:'odin',nama:'Odin',peran:'Pengumpul data',w:'#6ea0ff'},
+{id:'bela',nama:'Bela',peran:'Penyaring dan peringkat',w:'#2ee59d'},
+{id:'dimu',nama:'Dimu',peran:'Analis Fibonacci',w:'#f2b705'},
+{id:'kira',nama:'Kira',peran:'Auditor dan risiko',w:'#c58bff'}];
+var KOMP=[['tren','Tren',25,'--c1'],['fib','Kedekatan Fibonacci',35,'--c2'],['volume','Volume koreksi',15,'--c3'],['rsi','RSI',15,'--c4'],['amplitudo','Besar swing',10,'--c5']];
+var D=null,DEMO=false,aktif='bela',sk='kode',sd=1;
+
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f(n,d){if(n==null||isNaN(n))return '-';return Number(n).toLocaleString('id-ID',{maximumFractionDigits:d==null?0:d})}
+function pill(t){var k=/^(Layak|Lolos|LOLOS)/.test(t)?'ok':/^(Pantau|Skor|REVISI)/.test(t)?'warn':'bad';return '<span class="pill '+k+'">'+esc(t)+'</span>'}
+function chg(v){return '<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+f(v,2)+'%</span>'}
+function lalu(iso){var m=Math.round((Date.now()-new Date(iso).getTime())/60000);if(isNaN(m))return '';if(m<1)return 'baru saja';if(m<60)return m+' menit lalu';var j=Math.floor(m/60);if(j<48)return j+' jam lalu';return Math.floor(j/24)+' hari lalu'}
+function wkt(iso){try{return new Date(iso).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Jakarta'})}catch(e){return iso}}
+function cari(a,k){for(var i=0;i<a.length;i++)if(a[i].kode===k)return a[i];return null}
+
+function spark(seri){
+var w=84,h=24,mn=Math.min.apply(null,seri),mx=Math.max.apply(null,seri),r=(mx-mn)||1;
+var p=seri.map(function(v,i){return (i*(w-2)/(seri.length-1)+1).toFixed(1)+','+(h-2-(v-mn)*(h-4)/r).toFixed(1)}).join(' ');
+var c=seri[seri.length-1]>=seri[0]?'var(--ok)':'var(--bad)';
+return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+p+'" fill="none" stroke="'+c+'" stroke-width="1.6"/></svg>';
+}
+
+function grafik(s,rc){
+var W=440,H=250,pl=8,pr=62,pt=12,pb=14,seri=s.seri,n=seri.length;
+var vals=seri.concat([rc.sl,rc.t1,rc.entriBawah,rc.entriAtas]);
+var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn)*0.06;mn-=pad;mx+=pad;
+var X=function(i){return pl+i*(W-pl-pr)/(n-1)};
+var Y=function(v){return pt+(mx-v)*(H-pt-pb)/(mx-mn)};
+var o='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik harga '+esc(s.kode)+' dengan level Fibonacci, area entri, stop loss, dan target">';
+var lab=[];
+o+='<rect class="band" x="'+pl+'" y="'+Y(rc.entriAtas).toFixed(1)+'" width="'+(W-pl-pr)+'" height="'+Math.max(2,Y(rc.entriBawah)-Y(rc.entriAtas)).toFixed(1)+'"/>';
+lab.push({y:Y((rc.entriAtas+rc.entriBawah)/2),t:'Entri',c:'var(--acc)'});
+[0.382,0.5,0.618,0.786].forEach(function(r){var v=s.level[r];if(v>=mn&&v<=mx){o+='<line class="fl'+(r===s.acuan?' on':'')+'" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/>';lab.push({y:Y(v),t:(r*100).toFixed(1).replace('.',',')+'%',c:r===s.acuan?'var(--acc)':'var(--mute)'})}});
+[['sl',rc.sl,'SL'],['tp',rc.t1,'T1'],['tp',rc.t2,'T2']].forEach(function(a){if(a[1]>=mn&&a[1]<=mx){o+='<line class="'+a[0]+'" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(a[1]).toFixed(1)+'" y2="'+Y(a[1]).toFixed(1)+'"/>';lab.push({y:Y(a[1]),t:a[2],c:a[0]==='sl'?'var(--bad)':'var(--ok)'})}});
+o+='<polyline class="ln" points="'+seri.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')+'"/>';
+o+='<circle class="dot" cx="'+X(n-1).toFixed(1)+'" cy="'+Y(seri[n-1]).toFixed(1)+'" r="3.5"/>';
+lab.sort(function(a,b){return a.y-b.y});
+for(var i=1;i<lab.length;i++)if(lab[i].y<lab[i-1].y+11)lab[i].y=lab[i-1].y+11;
+lab.forEach(function(l){o+='<text x="'+(W-pr+5)+'" y="'+(l.y+3).toFixed(1)+'" style="fill:'+l.c+'">'+esc(l.t)+'</text>'});
+return o+'</svg>';
+}
+
+function statsHtml(d){
+var lolos=d.bela.ranking.filter(function(r){return r.status==='Lolos'}).length;
+var rk=d.kira.rekomendasi,layak=rk.filter(function(x){return x.putusan==='Layak dipertimbangkan'}).length,pantau=rk.filter(function(x){return x.putusan==='Pantau'}).length;
+var t=[['Saham dicek',d.saham.length,'dari '+d.jumlahDaftar+' dipantau'],['Lolos saringan',lolos,'skor minimal '+d.bela.pengaturan.SKOR_MINIMAL],['Layak dipertimbangkan',layak,'lolos semua pemeriksaan'],['Pantau',pantau,'tunggu konfirmasi']];
+return t.map(function(x){return '<div class="tile"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b><small>'+esc(x[2])+'</small></div>'}).join('');
+}
+
+function rekHtml(d){
+var urut={'Layak dipertimbangkan':0,'Pantau':1,'Tolak':2};
+var r=d.kira.rekomendasi.slice().sort(function(a,b){return (urut[a.putusan]-urut[b.putusan])||(b.skor-a.skor)});
+if(!r.length)return '<div class="panel kosong">Belum ada saham yang lolos saringan Bela pada pembaruan ini. Itu wajar: tim lebih baik tidak memilih daripada memaksa memilih. Lihat alasannya di tabel Bela di bawah.</div>';
+return '<div class="cards">'+r.map(function(x){
+var s=cari(d.saham,x.kode),rc=d.bela.rencana[x.kode],an=cari(d.dimu.analisis,x.kode),pr=cari(d.kira.periksa,x.kode);
+return '<article class="sc"><div class="hd"><h3>'+esc(x.kode)+'</h3>'+pill(x.putusan)+'<span class="px">'+f(s.harga)+'<small>'+chg(s.perubahan)+'</small></span></div>'+
+grafik(s,rc)+
+'<div class="kv"><div><span>Area entri</span><b>'+f(rc.entriBawah)+' - '+f(rc.entriAtas)+'</b></div><div><span>Stop loss</span><b>'+f(rc.sl)+'</b></div><div><span>Target 1 / 2</span><b>'+f(rc.t1)+' / '+f(rc.t2)+'</b></div><div><span>Skor Bela</span><b>'+x.skor+'/100</b></div><div><span>R:R ke T1</span><b>1:'+f(rc.rr1,2)+'</b></div><div><span>R:R ke T2</span><b>1:'+f(rc.rr2,2)+'</b></div></div>'+
+'<p class="why">'+esc(x.alasan)+'</p>'+
+(an?'<details><summary>Baca analisis Dimu</summary><p><b>Tren:</b> '+esc(an.tren)+'</p><p><b>Level kunci:</b> '+esc(an.level_kunci)+'</p><p><b>Skenario valid:</b> '+esc(an.skenario_valid)+'</p><p><b>Skenario batal:</b> '+esc(an.skenario_batal)+'</p>'+(pr?'<p><b>Pemeriksaan Kira:</b> '+esc(pr.status)+(pr.catatan?' - '+esc(pr.catatan):'')+'</p>':'')+'</details>':'')+
+'</article>'}).join('')+'</div>';
+}
+
+var STG=['Data','Saringan','Analisis','Audit','Terbit'],animasi=false;
+function bubble(d,id){
+var lolos=d.bela.ranking.filter(function(r){return r.status==='Lolos'}).length,rk=d.kira.rekomendasi;
+var c=function(p){return rk.filter(function(x){return x.putusan===p}).length};
+if(id==='odin')return d.saham.length+' dari '+d.jumlahDaftar+' saham sudah kubaca.'+(d.gagal.length?' '+d.gagal.length+' gagal dibaca.':'');
+if(id==='bela')return lolos?lolos+' saham lolos saringan. Yang teratas: '+d.bela.terpilih[0]+'.':'Belum ada yang lolos saringan kali ini.';
+if(id==='dimu')return d.dimu.analisis.length?'Analisis '+d.dimu.analisis.length+' saham sudah kutulis.':'Belum ada yang perlu kuanalisis.';
+return rk.length?c('Layak dipertimbangkan')+' layak, '+c('Pantau')+' kupantau, '+c('Tolak')+' kutolak.':'Belum ada yang perlu kuperiksa.';
+}
+function chips(d,id){
+var kls=function(p){return p==='Layak dipertimbangkan'?'ok':p==='Pantau'?'warn':'bad'};
+if(id==='bela')return d.bela.terpilih.map(function(k){return '<span class="chip">'+esc(k)+'</span>'}).join('');
+if(id==='dimu')return d.dimu.analisis.map(function(a){return '<span class="chip">'+esc(a.kode)+'</span>'}).join('');
+if(id==='kira')return d.kira.rekomendasi.map(function(x){return '<span class="chip '+kls(x.putusan)+'">'+esc(x.kode)+'</span>'}).join('');
+return '';
+}
+function teamHtml(d){
+return AG.map(function(a){var g=a.id==='odin'&&d.gagal.length;
+return '<a class="ag" href="#s-'+a.id+'" data-s="'+a.id+'"><span class="top"><span class="av" style="background:'+a.w+'">'+a.nama[0]+'</span><span><b>'+a.nama+'</b><small>'+a.peran+'</small></span><span class="tag'+(g?' warn':'')+'">'+(g?'Selesai, '+d.gagal.length+' gagal':'Selesai')+'</span></span><span class="say">'+esc(bubble(d,a.id))+'</span><span class="chips">'+chips(d,a.id)+'</span></a>'}).join('');
+}
+function pipe(n){$('pipe').innerHTML=STG.map(function(t,i){return '<div class="st'+(i<n?' on':'')+'"><i>'+(i<n?'✓':i+1)+'</i>'+t+'</div>'}).join('')}
+function jalankanPipe(){
+if(animasi||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){animasi=true;pipe(STG.length);return}
+animasi=true;var k=0;pipe(0);var t=setInterval(function(){k++;pipe(k);if(k>=STG.length)clearInterval(t)},380);
+}
+
+function tOdin(d){
+var kol=[['kode','Kode'],['harga','Harga'],['perubahan','Hari ini'],['swing','Swing low - high'],['tren','Tren'],['retracement','Koreksi'],['rsi','RSI'],['sma','Vs SMA50'],['volRasio','Volume'],['grafik','90 hari']];
+var v=function(s){return sk==='kode'?s.kode:sk==='tren'?(s.naik?1:0):sk==='swing'?s.high:sk==='sma'?s.harga/s.sma50:s[sk]};
+var rows=d.saham.slice().sort(function(a,b){var x=v(a),y=v(b);return (x>y?1:x<y?-1:0)*sd});
+var th=kol.map(function(k){var n=/^(harga|perubahan|retracement|rsi|volRasio|swing|sma)$/.test(k[0]);if(k[0]==='grafik')return '<th>'+k[1]+'</th>';return '<th class="'+(n?'n':'')+'" aria-sort="'+(sk===k[0]?(sd>0?'ascending':'descending'):'none')+'"><button type="button" data-k="'+k[0]+'">'+k[1]+(sk===k[0]?(sd>0?' ▲':' ▼'):'')+'</button></th>'}).join('');
+var tb=rows.map(function(s){return '<tr><td><b>'+esc(s.kode)+'</b></td><td class="n">'+f(s.harga)+'</td><td class="n">'+chg(s.perubahan)+'</td><td class="n">'+f(s.low)+' - '+f(s.high)+'</td><td>'+(s.naik?'<span class="up">Naik</span>':'<span class="dn">Turun</span>')+'</td><td class="n">'+f(s.retracement,1)+'%</td><td class="n">'+f(s.rsi,1)+'</td><td class="n">'+(s.harga>=s.sma50?'<span class="up">Di atas</span>':'<span class="dn">Di bawah</span>')+'</td><td class="n">'+f(s.volRasio,2)+'x</td><td>'+spark(s.seri)+'</td></tr>'}).join('');
+return '<p class="cap">'+esc(d.sumber)+'. Koreksi = seberapa dalam harga turun dari swing high. Volume = rata-rata 5 hari dibanding 20 hari. Klik judul kolom untuk mengurutkan.</p><div class="wrap"><table><thead><tr>'+th+'</tr></thead><tbody>'+tb+'</tbody></table></div>'+(d.gagal.length?'<p class="cap" style="margin-top:8px">Gagal dibaca: '+d.gagal.map(esc).join('; ')+'</p>':'');
+}
+function tBela(d){
+var mn=d.bela.pengaturan.SKOR_MINIMAL;
+var leg=KOMP.map(function(k){return '<span><i style="background:var('+k[3]+')"></i>'+k[1]+' (maks '+k[2]+')</span>'}).join('');
+var rows=d.bela.ranking.map(function(r){
+var bar=KOMP.map(function(k){return '<i title="'+k[1]+': '+f(r.komponen[k[0]],1)+'" style="width:'+r.komponen[k[0]]+'%;background:var('+k[3]+')"></i>'}).join('');
+return '<tr class="'+(r.dipilih?'pick':'')+'"><td class="n">'+r.peringkat+'</td><td><b>'+esc(r.kode)+'</b></td><td><div class="bar" role="img" aria-label="Skor '+r.total+' dari 100">'+bar+'<u style="left:'+mn+'%"></u></div></td><td class="n"><b>'+r.total+'</b></td><td>'+pill(r.dipilih?'Lolos':r.status)+'</td><td class="wr">'+esc(r.dipilih?'Diteruskan ke Dimu':r.alasan)+'</td></tr>'}).join('');
+return '<p class="cap">Skor 0-100 dari lima unsur. Garis putih = batas lolos ('+mn+'). Baris kuning = diteruskan ke Dimu (maks '+d.bela.pengaturan.MAKS_PILIHAN+').</p><div class="leg">'+leg+'</div><div class="wrap"><table><thead><tr><th class="n">#</th><th>Kode</th><th>Rincian skor</th><th class="n">Skor</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function tDimu(d){
+var a=d.dimu.analisis;
+return (d.dimu.ringkasan?'<p class="cap">'+esc(d.dimu.ringkasan)+'</p>':'')+(a.length?'<div class="ana">'+a.map(function(x){return '<div><h4>'+esc(x.kode)+'</h4><p><b>Tren:</b> '+esc(x.tren)+'</p><p><b>Level kunci:</b> '+esc(x.level_kunci)+'</p><p><b>Skenario valid:</b> '+esc(x.skenario_valid)+'</p><p><b>Skenario batal:</b> '+esc(x.skenario_batal)+'</p></div>'}).join('')+'</div>':'<p class="cap">Tidak ada saham yang dianalisis pada pembaruan ini.</p>');
+}
+function tKira(d){
+var rows=d.kira.rekomendasi.map(function(x){var pr=cari(d.kira.periksa,x.kode)||{},rc=d.bela.rencana[x.kode];
+return '<tr><td><b>'+esc(x.kode)+'</b></td><td>'+pill(pr.status||'Belum diperiksa')+'</td><td class="n">1:'+f(rc.rr1,2)+'</td><td class="n">1:'+f(rc.rr2,2)+'</td><td>'+esc(pr.keyakinan||'-')+'</td><td class="wr">'+esc(pr.risiko||'-')+(pr.catatan?' <i>Catatan: '+esc(pr.catatan)+'</i>':'')+'</td><td>'+pill(x.putusan)+'</td></tr>'}).join('');
+return '<p class="cap">Tolak jika R:R ke T1 di bawah 1:'+d.kira.minRR+'. Layak jika skor minimal '+d.kira.skorLayak+', analisis lolos periksa, dan keyakinan bukan Rendah.</p>'+(rows?'<div class="wrap"><table><thead><tr><th>Kode</th><th>Pemeriksaan</th><th class="n">R:R T1</th><th class="n">R:R T2</th><th>Keyakinan</th><th>Risiko utama</th><th>Putusan</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="cap">Tidak ada saham untuk diperiksa pada pembaruan ini.</p>');
+}
+function riwHtml(d){
+var r=d.riwayat||[];
+if(!r.length)return '<span class="kosong">Belum ada riwayat.</span>';
+return '<table><thead><tr><th>Waktu (WIB)</th><th>Saham yang dipilih tim</th></tr></thead><tbody>'+r.slice(0,24).map(function(x){return '<tr><td>'+esc(wkt(x.waktu))+'</td><td class="wr">'+(x.pilihan.length?x.pilihan.map(function(p){var k=p.putusan==='Layak dipertimbangkan'?'ok':p.putusan==='Pantau'?'warn':'bad';return '<span class="chip '+k+'">'+esc(p.kode)+' '+f(p.harga)+'</span>'}).join(''):'<span class="kosong">Tidak ada yang lolos</span>')+'</td></tr>'}).join('')+'</tbody></table>';
+}
+function stampHtml(){
+if(!D)return;
+$('stamp').innerHTML=(DEMO?'<span class="pill warn">Data contoh</span> ':'')+esc(D.tanggal)+'<br>Diperbarui '+esc(lalu(D.waktu))+'. Halaman memeriksa data baru tiap 10 menit.';
+}
+function tampil(d,demo){
+if(!d||!d.saham||!d.bela||!d.dimu||!d.kira)throw new Error('format');
+D=d;DEMO=demo;
+$('team').innerHTML=teamHtml(d);
+$('rek').innerHTML=rekHtml(d);
+$('riw').innerHTML=riwHtml(d);
+$('b-odin').innerHTML=tOdin(d);$('b-bela').innerHTML=tBela(d);$('b-dimu').innerHTML=tDimu(d);$('b-kira').innerHTML=tKira(d);
+stampHtml();jalankanPipe();
+}
+function kosong(){
+D=null;$('stamp').textContent='';
+$('rek').innerHTML='<div class="panel kosong">Belum ada data. Jalankan flow Activepieces sekali sampai langkah terakhir sukses, tunggu 1 sampai 2 menit, lalu muat ulang halaman ini.</div>';
+}
+function ambil(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
+function muat(){
+ambil('analisis.json').then(function(d){tampil(d,false)}).catch(function(){
+if(D&&!DEMO)return;
+ambil('contoh.json').then(function(d){tampil(d,true)}).catch(kosong);
+});
+}
+$('team').addEventListener('click',function(e){var a=e.target.closest('a[data-s]');if(!a)return;var x=$('s-'+a.getAttribute('data-s'));if(x)x.open=true;});
+$('b-odin').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b||!D)return;var k=b.getAttribute('data-k');if(sk===k)sd=-sd;else{sk=k;sd=1}$('b-odin').innerHTML=tOdin(D);});
+muat();
+setInterval(muat,10*60*1000);
+setInterval(stampHtml,60*1000);
+</script>
+</body>
+</html>
